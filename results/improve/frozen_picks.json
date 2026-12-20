@@ -1,0 +1,9 @@
+{
+  "picked": {
+    "A": "A4_ridge_alpha100",
+    "B": "B2_r24_relval_interaction"
+  },
+  "frozen_utc": "2026-12-20T12:05:23+00:00",
+  "dev_rows": 1618,
+  "dev_pos": 246
+}

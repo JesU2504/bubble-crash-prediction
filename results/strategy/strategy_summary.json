@@ -1,0 +1,24 @@
+{
+  "share_resamples_beating_hold_all": {
+    "S1_avoid_all_runups": 0.056,
+    "S2_baseline_risk": 0.941,
+    "S3_enet_risk": 0.528,
+    "S4_early_warning_gbm": 0.999,
+    "S5_early_warning_momentum": 0.99
+  },
+  "crash_episodes": 37,
+  "out_during_crash_month": {
+    "S1_avoid_all_runups": 5,
+    "S2_baseline_risk": 0,
+    "S3_enet_risk": 3,
+    "S4_early_warning_gbm": 19,
+    "S5_early_warning_momentum": 19
+  },
+  "useful_by_preset_rule": {
+    "S1_avoid_all_runups": false,
+    "S2_baseline_risk": true,
+    "S3_enet_risk": true,
+    "S4_early_warning_gbm": false,
+    "S5_early_warning_momentum": false
+  }
+}

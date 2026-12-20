@@ -1,0 +1,38 @@
+{
+  "min_firms": 0,
+  "replication": {
+    "min_firms": 10,
+    "merge_gap_months": 24,
+    "episodes": 41,
+    "crash_from_current": 13,
+    "crash_from_peak": 19
+  },
+  "sample": {
+    "rows": 3831,
+    "positive_rows": 741,
+    "episodes": 398,
+    "episodes_with_crash": 112
+  },
+  "expanding_window": {
+    "test_rows": 2638,
+    "test_pos": 406,
+    "test_episodes": 292,
+    "test_years": 69
+  },
+  "episode_level_note": "49 of 112 crashing episodes crash within 24 months of the run-up's first month",
+  "hazard": {
+    "rows": 10355,
+    "events": 90,
+    "episodes": 338,
+    "test_events": 54,
+    "test_event_months": 42
+  },
+  "grouped_shap_mean_abs_of_group_sum": {
+    "market state": 0.7948,
+    "momentum/run-up": 0.6852,
+    "volatility": 0.5202,
+    "valuation": 0.0904,
+    "issuance": 0.0676
+  },
+  "latest_month": "2026-10"
+}

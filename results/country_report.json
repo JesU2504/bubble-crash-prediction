@@ -1,0 +1,26 @@
+{
+  "countries": 43,
+  "rows": 7284,
+  "positive_rows": 323,
+  "crisis_episodes_with_prior_gap_data": 28,
+  "lag_quarters": 2,
+  "gates": {
+    "6": {
+      "first_test_year": 1997,
+      "test_rows": 4667,
+      "test_pos": 182,
+      "positive_rows_by_wave": {
+        "wave-2007-08": 154,
+        "wave-1996-2002": 28
+      }
+    },
+    "10": {
+      "first_test_year": 2001,
+      "test_rows": 4159,
+      "test_pos": 154,
+      "positive_rows_by_wave": {
+        "wave-2007-08": 154
+      }
+    }
+  }
+}

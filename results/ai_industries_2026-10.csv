@@ -1,0 +1,6 @@
+ind,r24,net24,nfirms,in_model_domain,base_logit_r24_pctile,enet_all_pctile,gbm_all_pctile
+Chips,0.7,0.4,133.0,False,,,
+Softw,0.3,-0.1,325.0,False,,,
+Hardw,1.5,1.1,33.0,True,81.0,91.4,82.7
+Telcm,-0.1,-0.5,50.0,False,,,
+BusSv,-0.0,-0.4,170.0,False,,,

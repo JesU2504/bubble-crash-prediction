@@ -1,0 +1,3 @@
+ind,r24,net24,nfirms,in_model_domain,base_logit_r24_pctile,enet_all_pctile,gbm_all_pctile
+Gold,1.3,0.9,11.0,True,70.1,86.4,77.0
+Hardw,1.5,1.1,33.0,True,81.0,91.4,82.7

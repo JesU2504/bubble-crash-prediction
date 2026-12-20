@@ -1,0 +1,56 @@
+{
+  "picked": "C1_froth_all_industries",
+  "periods": {
+    "1955-2002": {
+      "rows": 1618,
+      "pos": 246,
+      "baseline_r24": {
+        "within_year_auc": 0.7591603527512111,
+        "brier_skill": 0.14894039610626697
+      },
+      "C1_froth_all_industries": {
+        "within_year_auc": 0.7056266302322692,
+        "brier_skill": 0.045703164803398755
+      }
+    },
+    "2003-2024": {
+      "rows": 377,
+      "pos": 77,
+      "baseline_r24": {
+        "within_year_auc": 0.7444649446494465,
+        "brier_skill": 0.011660159703819728
+      },
+      "C1_froth_all_industries": {
+        "within_year_auc": 0.8173431734317343,
+        "brier_skill": 0.07395401696199311
+      }
+    },
+    "1955-2024": {
+      "rows": 1995,
+      "pos": 323,
+      "baseline_r24": {
+        "within_year_auc": 0.7574165298303229,
+        "brier_skill": 0.11913062330624002
+      },
+      "C1_froth_all_industries": {
+        "within_year_auc": 0.7188834154351396,
+        "brier_skill": 0.05183770759210726
+      }
+    }
+  },
+  "verdict": {
+    "gain_both_periods_ge_0.03": false,
+    "share_resamples_better": 0.15666666666666668,
+    "beats_in_80pct": false,
+    "brier_not_worse": 0.0,
+    "BEATS_BASELINE": false
+  },
+  "secondary_all_industries": {
+    "rows": 34954,
+    "pos": 2319,
+    "C1_froth_all_industries": 0.6551719641061687,
+    "r24_rank": 0.5520261027076865,
+    "vol24_rank": 0.7051389053711642
+  },
+  "run_utc": "2026-12-20T14:16:33+00:00"
+}

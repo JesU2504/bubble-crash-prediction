@@ -1,0 +1,73 @@
+{
+  "picked": {
+    "A": "A4_ridge_alpha100",
+    "B": "B2_r24_relval_interaction"
+  },
+  "periods": {
+    "1955-2002": {
+      "rows": 1618,
+      "pos": 246,
+      "baseline_r24": {
+        "within_year_auc": 0.7591603527512111,
+        "brier_skill": 0.148969065528067
+      },
+      "A4_ridge_alpha100": {
+        "within_year_auc": 0.760278226307291,
+        "brier_skill": 0.06070177845280056
+      },
+      "B2_r24_relval_interaction": {
+        "within_year_auc": 0.7608992671717799,
+        "brier_skill": 0.11536876762458559
+      }
+    },
+    "2003-2024": {
+      "rows": 377,
+      "pos": 77,
+      "baseline_r24": {
+        "within_year_auc": 0.7444649446494465,
+        "brier_skill": 0.011578015461938818
+      },
+      "A4_ridge_alpha100": {
+        "within_year_auc": 0.7472324723247232,
+        "brier_skill": -0.22399727549980009
+      },
+      "B2_r24_relval_interaction": {
+        "within_year_auc": 0.764760147601476,
+        "brier_skill": 0.06514068580874366
+      }
+    },
+    "1955-2024": {
+      "rows": 1995,
+      "pos": 323,
+      "baseline_r24": {
+        "within_year_auc": 0.7574165298303229,
+        "brier_skill": 0.11913523004994431
+      },
+      "A4_ridge_alpha100": {
+        "within_year_auc": 0.7587301587301587,
+        "brier_skill": -0.0011193134764844181
+      },
+      "B2_r24_relval_interaction": {
+        "within_year_auc": 0.7613574165298304,
+        "brier_skill": 0.10446197035828442
+      }
+    }
+  },
+  "verdict": {
+    "A4_ridge_alpha100": {
+      "gain_both_periods_ge_0.03": false,
+      "share_resamples_better": 0.56,
+      "beats_in_80pct": false,
+      "brier_not_worse": 0.0,
+      "BEATS_BASELINE": false
+    },
+    "B2_r24_relval_interaction": {
+      "gain_both_periods_ge_0.03": false,
+      "share_resamples_better": 0.7,
+      "beats_in_80pct": false,
+      "brier_not_worse": 0.0,
+      "BEATS_BASELINE": false
+    }
+  },
+  "run_utc": "2026-12-20T12:06:02+00:00"
+}
