@@ -6,17 +6,17 @@ Each file is written by a script in `src/` and overwritten when it runs again.
 
 | File | Contents |
 |---|---|
-| `replication_grid.csv` | Run-up and crash counts under the paper's strict rule. The row with `min_firms=10` and `merge_gap_months=24` is the one compared with the paper. |
+| `replication_grid.csv` | Run-up and crash counts under the paper's strict rule, for different minimum firm counts and for run-ups merged when less than 6 or 24 months apart (`merge_gap_months`). The row with `min_firms=10` and `merge_gap_months=24` is the one compared with the paper. |
 | `industry_expanding_window.csv` | Main model comparison; `auc_within_year` is the headline number |
 | `firm_filter_comparison.csv` | Same, with and without the 10-firm filter |
 | `industry_by_era.csv` | Within-year AUC by era, with the number of comparisons behind each value |
 | `industry_lowo_per_wave.csv` | Each crash wave predicted from all the others |
 | `industry_episode_level.csv` | One prediction per run-up, made in its first month |
-| `industry_hazard.csv` | Crash-start model: will the fall pass 40% next month? |
+| `industry_hazard.csv` | One-month-ahead warning: will a run-up's fall pass 40% next month? |
 | `industry_frozen_tests.csv` | Dot-com and 1973 tests: crashes caught and false alarms |
 | `frozen_dotcom_scores.csv`, `frozen_analog_1973_scores.csv` | Scores behind those tests |
 | `reliability_*.csv` | Predicted probability against observed crash rate, in bins |
-| `industry_feature_importance.csv` | Mean absolute SHAP value (gradient boosting) and standardized elastic-net coefficient for each feature |
+| `industry_feature_importance.csv` | How much each feature moves the predictions: mean absolute SHAP value for gradient boosting, standardized coefficient for elastic net |
 | `ai_industries_2026-10.csv` | Latest scores for AI-related industries, as percentiles of past run-up months |
 | `all_in_domain_industries_2026-10.csv` | Same for every industry currently in a run-up |
 | `industry_report.json` | Sample sizes and summary numbers |

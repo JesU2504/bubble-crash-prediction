@@ -7,7 +7,7 @@ The one-variable model, a logistic regression on the 24-month return, scores 0.7
 
 With the paper's strict run-up rule, at least 10 firms, and crashes measured from the peak after the run-up, we
 count 41 run-ups and 19 crashes for 1928-2012. The paper has 40 and 21. The Ken French files are revised every
-year, and we use total returns where the paper uses price returns. (`results/replication_grid.csv`)
+year, and our returns include dividends while the paper's don't. (`results/replication_grid.csv`)
 
 ## 2. First model comparison
 
@@ -33,12 +33,13 @@ The models that use market valuation fail in 1980-95, when the market was expens
 Gradient boosting is ahead only after 2003. (`results/industry_by_era.csv`)
 
 Trained on run-ups up to 1992, the one-variable model flagged 3 of the 4 dot-com tech run-ups that crashed and
-none of the 3 that didn't. The other models caught all 4 but raised about ten false alarms outside tech for each
-extra crash. Trained on run-ups up to 1968, they flagged none of the 1973-74 crashes.
+none of the 3 that didn't. Elastic net and gradient boosting caught all 4, but among non-tech industries they
+raised 10 false alarms, against 1 for the one-variable model. Trained on run-ups up to 1968, the one-variable
+model caught 2 of the 5 crashes in 1971-75; elastic net and gradient boosting caught none.
 (`results/industry_frozen_tests.csv`)
 
-Asked whether a run-up's fall will pass 40% in the next month, gradient boosting reached 0.94 against 0.85 for a
-momentum model. This rests on 38 such months. (`results/industry_hazard.csv`)
+Asked whether a run-up's fall will pass 40% in the next month, gradient boosting reached an AUC of 0.94, against
+0.85 for the momentum model described in how-it-works.md. This rests on 38 crash events in 28 different months. (`results/industry_hazard.csv`)
 
 ## 4. Quick improvement ideas
 
@@ -59,13 +60,13 @@ The pass mark was +0.03 in both periods. Neither passed. (`results/improve/`)
 
 ## 6. Why the models fail
 
-Even an elastic net trained and tested on the same years beats the one-variable model by only 0.01, so there is
-little left to find.
+Even an elastic net trained and tested on the same years, which gives it an unfair advantage, beats the
+one-variable model by only 0.01. The other features add almost nothing.
 
 59% of crash months fall in periods when the whole market dropped 25% or more. In those, the industries that fall
 furthest are mostly the ones that rose furthest, which `r24` already measures.
 
-Other signals change direction. High volatility went with fewer crashes before 1955 and more after 1980, and
+Other signals change direction. In 1930-54 data, high volatility went with fewer crashes; after 1980 it went with more, and
 issuance and firm-count growth flip as well. Only run-up size points the same way in every era.
 
 1968 alone supplies 43% of the within-year comparisons, so the scores rest on a few years.
@@ -84,13 +85,14 @@ volume, firm age, clean issuance) need the paid CRSP database.
 
 ## 8. Second pre-registered attempt
 
-We fixed the two data problems, added a count of new all-time highs, dropped market-wide features, and trained a
-Froth-style model on all industries (`docs/preregistration-2.md`):
+We fixed the two data problems, added a count of new all-time highs, dropped the market-wide features, and built
+a model like the one in "Measuring Market Froth": a ridge regression that predicts the size of the next fall,
+trained on all industries rather than only run-ups (`docs/preregistration-2.md`):
 
 | Model | 1955-2002 | 2003-2024 |
 |---|---|---|
 | Logistic regression on `r24` | 0.759 | 0.744 |
-| Froth-style model | 0.706 | 0.817 |
+| Froth-style ridge model | 0.706 | 0.817 |
 
 It failed again. A later check showed the rebuilt issuance measure mostly captured dividends and delistings;
 without it the model roughly ties (0.773 against 0.757). (`results/clean/`)
@@ -102,8 +104,8 @@ scale: volatile industries cross a fixed 40% line more often. Within run-ups, ru
 
 An equal-weighted portfolio of all industries, 1956-2024, dropping the ones each rule flags
 (`docs/investing-rule-test.md`). Avoiding every run-up lowered returns, because run-ups kept rising on average.
-Industries flagged by the one-variable model then did 0.6% a month worse than the portfolio, and those flagged by
-the crash-start model 1.3% worse. Each rule drops less than 2% of the portfolio at a time, so the whole portfolio
+In the months after being flagged, industries flagged by the one-variable model did 0.6% a month worse than the
+portfolio, and those flagged by the one-month-ahead warning model did 1.3% worse. Each rule drops less than 2% of the portfolio at a time, so the whole portfolio
 gains only 0.1 to 0.2 percentage points a year before trading costs. (`results/strategy/`)
 
 ## 10. Banking crises

@@ -3,25 +3,30 @@
 Class project. When an industry's stock prices have risen far more than the market, can a machine-learning
 model tell whether a crash will follow?
 
-We use monthly returns for 49 US industries from 1926 to 2026. An industry is in a run-up when it has beaten the
-market by at least 50 percentage points over two years. A crash is a fall of 40% or more within the following two
-years. About one run-up month in six is followed by a crash.
+We use monthly returns for 49 US industries from 1926 to 2026. An industry is in a run-up when its two-year
+return beats the market's by at least 50 percentage points (for example, the market is up 20% and the industry up
+70% or more). A crash is a fall of 40% or more from that month's price within the next two years. About one
+run-up month in six is followed by a crash.
 
 ## Results
 
-A logistic regression on a single variable, the industry's 24-month return, ranks crash risk correctly about
-76% of the time when comparing two run-ups from the same year (50% would be chance). None of the roughly 40
-machine-learning versions we tried beat it reliably. Some did better after 2003 and worse before.
+Bigger run-ups crash more often, and nothing we tried improved on that. Take two industries in a run-up in the
+same year, one that later crashed and one that didn't. A logistic regression on the 24-month return alone gives
+the higher crash probability to the one that crashed 76% of the time; a coin flip would manage 50%. None of the
+roughly 40 machine-learning versions we tried did reliably better. Some did better after 2003 and worse before.
+Each run-up month counts as a case, and 1968 alone supplies 43% of the pairs compared, so the 76% leans heavily
+on a few busy years. The full table is `results/industry_expanding_window.csv`, column `auc_within_year`.
 
-We can tell which booms are riskier, but not when they will burst. Most crashes happen during market-wide
-sell-offs, the data holds only 7 to 10 of those, and most other warning signs change direction from one era to
-the next. The models only warn reliably about a month ahead, once the fall has started.
+The models can't tell when a crash will come. Over 90% of the crash months fall in six market-wide sell-offs
+(around 1969, 1973, 1981, 2000, 2008 and 2022), which is too few to learn timing from. Signals that might help
+with timing, such as volatility and market valuation, point in opposite directions in different decades. The
+only timing signal that worked warns one month ahead, after the fall has started.
 
-We also replicate Greenwood, Shleifer and You (2019), "Bubbles for Fama": 41 run-ups and 19 crashes in 1928-2012,
-against their 40 and 21.
+We also replicate Greenwood, Shleifer and You (2019), "Bubbles for Fama", the paper this project builds on:
+41 run-ups and 19 crashes in 1928-2012, against their 40 and 21.
 
-[docs/how-it-works.md](docs/how-it-works.md) explains the method. [docs/project-history.md](docs/project-history.md)
-goes through everything we tried and what each step showed.
+Start with [docs/how-it-works.md](docs/how-it-works.md) for the method, then
+[docs/project-history.md](docs/project-history.md) for each step we took and what it showed.
 
 ## Running the code
 
@@ -44,11 +49,11 @@ python run_industry.py
 
 | Command | What it does | Time |
 |---|---|---|
-| `python run_industry.py` | Main analysis: replication, model comparison, results by era, crash-start model, dot-com and 1973 tests | 2.5 min |
+| `python run_industry.py` | Main analysis: replication, model comparison, results by era, one-month-ahead crash warning, and tests of models frozen before the dot-com and 1973 crashes | 2.5 min |
 | `TUNE=0 python run_industry.py` | Same without the tuned models | 1 min |
 | `MIN_FIRMS=0 python run_industry.py` | Same, keeping industries with fewer than 10 firms | 2.5 min |
 | `python run_country.py` | Credit-to-GDP gap and banking crises in 43 countries | 20 s |
-| `python run_improve.py dev`, then `final` | First pre-registered attempt to beat the one-variable model | 30 s |
+| `python run_improve.py dev`, then `final` | First attempt to beat the one-variable model under rules written in advance | 30 s |
 | `python run_clean.py dev`, then `final` | Second attempt, with cleaned data | 30 s |
 | `python run_strategy.py` | Portfolio test that drops the industries the models flag | 10 s |
 
