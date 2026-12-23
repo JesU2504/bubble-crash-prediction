@@ -53,9 +53,11 @@ python -c "import data; data.download_all()"
 python run_industry.py
 ```
 
-`download_all()` fetches the Ken French industry data, the Fama-French market factors, the BIS credit-gap data
-and an older copy of Robert Shiller's market data. It saves them in `data/raw/`. That folder is not part of the
-repo, because the data belongs to its providers.
+`download_all()` fetches the Ken French industry data, the Fama-French market factors and an older copy of
+Robert Shiller's market data, and saves them in `data/raw/`. The BIS credit-gap file is already included. The
+Ken French files can't be included because the library doesn't allow redistribution.
+[data/README.md](data/README.md) lists every dataset, where it comes from and what we use from it, and
+`data/summary/industry_summary.csv` summarises the industry data.
 
 For Shiller data up to the present, download `ie_data.xls` from [shillerdata.com](https://shillerdata.com/)
 and save it as `data/raw/ie.xls` before running anything. Without it, the market-valuation features stop in
@@ -97,7 +99,7 @@ On Windows, set environment variables like this instead: `set TUNE=0` and then `
 | `src/evaluate.py` | The models, the train/test splitting over time, and the scoring |
 | `src/run_*.py` | One script per analysis (see the table above) |
 | `results/` | Every output table, as CSV or JSON. [results/README.md](results/README.md) says which file is which |
-| `data/laeven_valencia_2026_tableA1.csv` | Banking-crisis dates for the country analysis, typed in from Laeven and Valencia (2026) |
+| `data/` | Dataset guide (`data/README.md`), the BIS credit-gap file, the banking-crisis dates and a summary of the industry data |
 | `docs/` | How the method works, the project history, and the rules we wrote down before each test |
 
 ## Data sources

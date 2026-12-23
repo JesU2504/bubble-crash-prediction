@@ -1,4 +1,5 @@
-data/raw/
+data/raw/*
+!data/raw/WS_CREDIT_GAP_csv_flat.csv
 __pycache__/
 *.pyc
 .DS_Store
