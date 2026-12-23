@@ -12,14 +12,14 @@ below are fixed now and are not tuned afterwards.
   and differences come from which industries are avoided, not from market timing).
 
 ## Portfolios
-- **S0 Hold everything.**
-- **S1 Avoid every run-up** (relaxed run-up flag: net-of-market 24-month return >= 50%).
-- **S2 Baseline risk rule:** drop a run-up industry when the real-time baseline (logit on 24-month return) crash probability is >= 0.30
+- S0 Hold everything.
+- S1 Avoid every run-up (relaxed run-up flag: net-of-market 24-month return >= 50%).
+- S2 Baseline risk rule: drop a run-up industry when the real-time baseline (logit on 24-month return) crash probability is >= 0.30
   (about twice the average crash rate of run-ups).
-- **S3 Elastic-net risk rule:** as S2 with the elastic-net model (all features).
-- **S4 Early warning, ML:** drop an industry in a month when the crash-start (hazard) gradient-boosting model's probability is >= 0.03
+- S3 Elastic-net risk rule: as S2 with the elastic-net model (all features).
+- S4 Early warning, ML: drop an industry in a month when the crash-start (hazard) gradient-boosting model's probability is >= 0.03
   (about five times the average monthly crash-start rate).
-- **S5 Early warning, momentum benchmark:** as S4 with the momentum-only hazard benchmark.
+- S5 Early warning, momentum benchmark: as S4 with the momentum-only hazard benchmark.
 All model scores come from the same expanding-window, real-time setup as the main results.
 
 ## What is reported
